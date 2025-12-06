@@ -1,0 +1,18 @@
+{
+	"folders": [
+		{
+			"name": "frontend",
+			"path": "../kwork-1/frontend"
+		},
+		{
+			"name": "backend",
+			"path": "../kwork-1/backend"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"powershell.cwd": "cleaning-service"
+	}
+}

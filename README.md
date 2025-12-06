@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧹 Cleaning Service - Сайт химчистки на дому
 
-## Getting Started
+Современный веб-сайт для услуг химчистки с админ-панелью на Next.js 16 и локальной SQLite базой данных.
 
-First, run the development server:
+## ✨ Возможности
 
+- 🏠 **Главная страница** с героем, услугами, преимуществами
+- 🛋️ **4 категории услуг**: Мягкая мебель, Ковры, Салоны авто, Прочее
+- 📝 **Форма заказа** с модальным окном
+- 👨‍💼 **Админ-панель** для управления услугами и заказами
+- 🗄️ **SQLite база данных** - не требует установки PostgreSQL
+- 🖼️ **Загрузка изображений** в формате PNG
+- 📱 **Адаптивный дизайн** Tailwind CSS
+
+## 🚀 Быстрый старт
+
+### 1. Установка зависимостей
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Инициализация базы данных
+```bash
+npx tsx scripts/init-db.ts
+```
+Это создаст файл `local.db` с тестовыми данными (16 услуг).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Запуск сервера разработки
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Откройте [http://localhost:3000](http://localhost:3000) в браузере.
 
-## Learn More
+## 🗄️ База данных
 
-To learn more about Next.js, take a look at the following resources:
+Проект использует **SQLite** - локальную файловую базу данных. Не требуется установка PostgreSQL или Docker.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Пересоздание БД
+```bash
+rm local.db
+npx tsx scripts/init-db.ts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 👨‍💼 Админ-панель
 
-## Deploy on Vercel
+- **URL**: [http://localhost:3000/admin](http://localhost:3000/admin)
+- Управление услугами и просмотр заказов
+- Загрузка изображений в формате PNG
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎨 Цветовая схема
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Основной**: `#00C9CC` (бирюзовый)
+- **Акцент**: `#FF6633` (оранжевый)
+- **Тёмный**: `#1E3A5F` (тёмно-синий)
+
+## 🔧 Технологии
+
+- **Next.js 16.0.7** - React фреймворк
+- **React 19.2.0** - UI библиотека
+- **TypeScript** - Типизация
+- **Tailwind CSS 4.x** - Стили
+- **Drizzle ORM** - Работа с БД
+- **better-sqlite3** - SQLite драйвер
+- **Turbopack** - Быстрая сборка
+
+## 📦 Скрипты
+
+```bash
+npm run dev          # Запуск dev сервера
+npm run build        # Сборка для продакшена
+npm run start        # Запуск продакшен сервера
+npm run lint         # Проверка кода
+```
+
+## 🖼️ Добавление изображений
+
+Для корректной работы добавьте изображения в:
+- `public/images/hero.jpg` - Главное изображение
+- `public/images/1.webp` - Преимущество 1
+- `public/images/2.webp` - Преимущество 2
+- `public/images/3.webp` - Преимущество 3
+- `public/images/4.webp` - Преимущество 4
+- `public/images/services/` - Изображения услуг
+
+## 🔮 Планы развития
+
+- [ ] Аутентификация для админ-панели
+- [ ] Email уведомления о новых заказах
+- [ ] Интеграция с платежными системами
+- [ ] Галерея работ (до/после)
+- [ ] Отзывы клиентов
+
+## 📄 Лицензия
+
+MIT
